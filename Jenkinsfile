@@ -23,7 +23,7 @@ pipeline {
             steps {
                 script {
                     sh "ls -R"
-                    sh "docker build -t avidol-app ./avidol-app"
+                    sh "docker build -t avidol-app ."
                     
                     sh "docker rm -f avidol-app || true"
                     sh "docker run -d -p 3000:3000 --name avidol-app avidol-app"
